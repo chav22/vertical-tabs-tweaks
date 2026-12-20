@@ -1,0 +1,9 @@
+{
+  "id": "vertical-tabs-tweaks",
+  "name": "Vertical Tabs Tweaks",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Companion tweaks for Vertical Tabs Lite: single-click fix, high-contrast group headings, indented tabs, and configurable font sizes.",
+  "author": "chav22",
+  "isDesktopOnly": true
+}
