@@ -1,0 +1,88 @@
+/* Vertical Tabs Tweaks — visual tweaks for Vertical Tabs Lite.
+   Uses direct child selectors (.vt-list > ...) so the Recently closed section (.vt-closed) stays untouched. */
+
+/* --- Active group headings --- */
+body.vtt-enabled .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-group {
+  font-size: calc(var(--vtt-group-font-size, 14px) * var(--vt-scale, 1));
+  font-weight: var(--vtt-group-font-weight, 600);
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top: 10px;
+  margin-bottom: 3px;
+  padding: 3px 4px;
+}
+
+body.vtt-enabled .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-group:first-child {
+  margin-top: 2px;
+}
+
+/* High-contrast group heading colour */
+body.vtt-enabled.vtt-group-contrast .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-group,
+body.vtt-enabled.vtt-group-contrast .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-group:hover {
+  color: var(--text-normal);
+}
+
+body.vtt-enabled.vtt-group-contrast .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-group .vt-group-count {
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+body.vtt-enabled.vtt-group-contrast .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-group .vt-group-chevron {
+  color: var(--text-muted);
+}
+
+/* Optional uppercase headings (CAPS) */
+body.vtt-enabled.vtt-group-uppercase .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-group {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Open tabs (size and vertical padding) --- */
+body.vtt-enabled .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-tab {
+  font-size: calc(var(--vtt-tab-font-size, 12px) * var(--vt-scale, 1));
+  padding-top: var(--vtt-tab-padding-v, 4px);
+  padding-bottom: var(--vtt-tab-padding-v, 4px);
+  gap: 6px;
+}
+
+body.vtt-enabled .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-tab .vt-icon svg {
+  width: var(--vtt-tab-icon-size, 13px);
+  height: var(--vtt-tab-icon-size, 13px);
+}
+
+body.vtt-enabled .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list > .vt-tab .vt-action svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Shift the entire tab row right — only when group headings are present */
+body.vtt-enabled .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list:has(> .vt-group) > .vt-tab {
+  margin-left: var(--vtt-tab-indent, 14px);
+}
+
+/* Optional vertical indent guide (uses ::after so it does not conflict with the active tab ::before bar) */
+body.vtt-enabled.vtt-indent-guide .workspace-leaf-content[data-type="vertical-tabs-lite"] .vt-root .vt-list:has(> .vt-group) > .vt-tab::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--vtt-tab-indent, 14px) + 8px);
+  top: -1px;
+  bottom: -1px;
+  width: 1px;
+  background: var(--background-modifier-border);
+  pointer-events: none;
+}
+
+/* --- Settings tab --- */
+.vtt-slider-value {
+  min-width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-right: 6px;
+}
+
+.vtt-section-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
